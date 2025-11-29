@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit II & III: Detailed Solutions</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #ecf0f1;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+        .problem-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #8e44ad; /* Purple accent for Algebra/Calculus */
+        }
+        .question-header {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #8e44ad;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-toggle {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-toggle:hover {
+            background-color: #9b59b6;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .solution {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #ecf0f1;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #d35400;
+            margin-top: 20px;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .explanation {
+            background-color: #f9f9f9;
+            padding: 10px 15px;
+            border-left: 3px solid #bdc3c7;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        .math-block {
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .final-box {
+            background-color: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6655;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            var sol = document.getElementById(id);
+            var btn = document.getElementById('btn-' + id);
+            if (sol.style.display === "block") {
+                sol.style.display = "none";
+                btn.innerHTML = "View Detailed Solution";
+                btn.style.backgroundColor = "#8e44ad";
+            } else {
+                sol.style.display = "block";
+                btn.innerHTML = "Hide Solution";
+                btn.style.backgroundColor = "#c0392b";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Integral Calculus & Linear Algebra</h1>
+    <p class="subtitle">Unit II & III | Detailed Step-by-Step Solutions</p>
+
+    <!-- Q1 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q1: Reduction Formulae
+            <button id="btn-sol1" class="btn-toggle" onclick="toggleSolution('sol1')">View Detailed Solution</button>
+        </div>
+        <p>1. Find the reduction formulae for \(\int \sec^n x \, dx\) and \(\int \tan^n x \, dx\).</p>
+        <p>2. Evaluate \(\int_0^{\pi/4} \tan^4 x \, dx\).</p>
+
+        <div id="sol1" class="solution">
+            <div class="step-title">Part A: Reduction Formula for \(\tan^n x\)</div>
+            <p>Let \(I_n = \int \tan^n x \, dx\).</p>
+            <p>We split \(\tan^n x\) into \(\tan^{n-2}x \cdot \tan^2 x\):</p>
+            <div class="math-block">
+                $$ I_n = \int \tan^{n-2}x (\sec^2 x - 1) \, dx $$
+                $$ I_n = \int \tan^{n-2}x \sec^2 x \, dx - \int \tan^{n-2}x \, dx $$
+            </div>
+            <p>In the first integral, let \(u = \tan x\), then \(du = \sec^2 x dx\):</p>
+            <div class="math-block">
+                $$ \int u^{n-2} du = \frac{u^{n-1}}{n-1} = \frac{\tan^{n-1}x}{n-1} $$
+            </div>
+            <p>The second integral is simply \(I_{n-2}\). Thus:</p>
+            <div class="final-box">
+                $$ I_n = \frac{\tan^{n-1}x}{n-1} - I_{n-2} $$
+            </div>
+
+            <div class="step-title">Part B: Evaluation of \(\int_0^{\pi/4} \tan^4 x \, dx\)</div>
+            <p>Using limits \([0, \pi/4]\): \(I_n = [\frac{\tan^{n-1}x}{n-1}]_0^{\pi/4} - I_{n-2}\).</p>
+            <p>Since \(\tan(\pi/4) = 1\) and \(\tan(0) = 0\), the term in brackets is \(\frac{1}{n-1}\).</p>
+            
+            <p><strong>Calculate \(I_4\):</strong></p>
+            <div class="math-block">
+                $$ I_4 = \frac{1}{4-1} - I_2 = \frac{1}{3} - I_2 $$
+            </div>
+            <p><strong>Calculate \(I_2\):</strong></p>
+            <div class="math-block">
+                $$ I_2 = \frac{1}{2-1} - I_0 = 1 - I_0 $$
+            </div>
+            <p><strong>Calculate \(I_0\):</strong></p>
+            <div class="math-block">
+                $$ I_0 = \int_0^{\pi/4} \tan^0 x \, dx = \int_0^{\pi/4} 1 \, dx = [x]_0^{\pi/4} = \frac{\pi}{4} $$
+            </div>
+            <p><strong>Substitute back:</strong></p>
+            <div class="math-block">
+                $$ I_2 = 1 - \frac{\pi}{4} $$
+                $$ I_4 = \frac{1}{3} - \left(1 - \frac{\pi}{4}\right) $$
+            </div>
+            <div class="final-box">
+                $$ I_4 = \frac{\pi}{4} - \frac{2}{3} $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q2: Beta Gamma Function
+            <button id="btn-sol2" class="btn-toggle" onclick="toggleSolution('sol2')">View Detailed Solution</button>
+        </div>
+        <p>Compute \(\int_0^{\pi/2} \sin^4 x \cos^3 x \, dx\).</p>
+
+        <div id="sol2" class="solution">
+            <div class="step-title">Formula</div>
+            <div class="math-block">
+                $$ \int_0^{\pi/2} \sin^m x \cos^n x \, dx = \frac{\Gamma(\frac{m+1}{2})\Gamma(\frac{n+1}{2})}{2\Gamma(\frac{m+n+2}{2})} $$
+            </div>
+            <p>Here \(m=4\) and \(n=3\).</p>
+            
+            <div class="step-title">Substitution</div>
+            <div class="math-block">
+                $$ I = \frac{\Gamma(\frac{4+1}{2})\Gamma(\frac{3+1}{2})}{2\Gamma(\frac{4+3+2}{2})} = \frac{\Gamma(2.5)\Gamma(2)}{2\Gamma(4.5)} $$
+            </div>
+
+            <div class="step-title">Gamma Expansions</div>
+            <p>Recall \(\Gamma(n) = (n-1)\Gamma(n-1)\) and \(\Gamma(1/2) = \sqrt{\pi}\).</p>
+            <ul>
+                <li>\(\Gamma(2) = 1! = 1\)</li>
+                <li>\(\Gamma(2.5) = 1.5 \times 0.5 \times \sqrt{\pi} = \frac{3}{2} \cdot \frac{1}{2} \sqrt{\pi} = \frac{3}{4}\sqrt{\pi}\)</li>
+                <li>\(\Gamma(4.5) = 3.5 \times 2.5 \times 1.5 \times 0.5 \times \sqrt{\pi} = \frac{7}{2} \cdot \frac{5}{2} \cdot \frac{3}{2} \cdot \frac{1}{2} \sqrt{\pi} = \frac{105}{16}\sqrt{\pi}\)</li>
+            </ul>
+
+            <div class="step-title">Calculation</div>
+            <div class="math-block">
+                $$ I = \frac{(\frac{3}{4}\sqrt{\pi})(1)}{2 \cdot (\frac{105}{16}\sqrt{\pi})} $$
+                $$ I = \frac{3/4}{210/16} = \frac{3}{4} \cdot \frac{16}{210} $$
+                $$ I = \frac{3 \cdot 4}{210} = \frac{12}{210} = \frac{2}{35} $$
+            </div>
+            <div class="final-box">
+                $$ \frac{2}{35} $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q3: Surface Area of Revolution
+            <button id="btn-sol3" class="btn-toggle" onclick="toggleSolution('sol3')">View Detailed Solution</button>
+        </div>
+        <p>Find the area of the surface generated by revolving \(y^2=2ax\) about the X-axis bounded by \(x=a\).</p>
+
+        <div id="sol3" class="solution">
+            <div class="step-title">Step 1: Setup Formula</div>
+            <p>The surface area \(S\) is given by \(\int_a^b 2\pi y \, ds\).</p>
+            <p>Since \(y^2 = 2ax \implies y = \sqrt{2ax}\). Limits are \(x=0\) to \(x=a\).</p>
+            
+            <div class="step-title">Step 2: Calculate Arc Length element (ds)</div>
+            <div class="math-block">
+                $$ \frac{dy}{dx} = \frac{1}{2\sqrt{2ax}} \cdot 2a = \frac{a}{\sqrt{2ax}} = \sqrt{\frac{a}{2x}} $$
+            </div>
+            <div class="math-block">
+                $$ ds = \sqrt{1 + \left(\frac{dy}{dx}\right)^2} dx = \sqrt{1 + \frac{a}{2x}} dx = \sqrt{\frac{2x+a}{2x}} dx $$
+            </div>
+
+            <div class="step-title">Step 3: Integrate</div>
+            <div class="math-block">
+                $$ S = \int_0^a 2\pi y \sqrt{\frac{2x+a}{2x}} dx $$
+                $$ S = \int_0^a 2\pi (\sqrt{2ax}) \frac{\sqrt{2x+a}}{\sqrt{2x}} dx $$
+            </div>
+            <p>Cancel \(\sqrt{2x}\):</p>
+            <div class="math-block">
+                $$ S = 2\pi \sqrt{a} \int_0^a \sqrt{2x+a} \, dx $$
+            </div>
+            <p>Integrate \((2x+a)^{1/2}\):</p>
+            <div class="math-block">
+                $$ \int (2x+a)^{1/2} dx = \frac{(2x+a)^{3/2}}{3/2} \cdot \frac{1}{2} = \frac{1}{3}(2x+a)^{3/2} $$
+            </div>
+            <p>Apply limits \(0\) to \(a\):</p>
+            <div class="math-block">
+                $$ S = \frac{2\pi\sqrt{a}}{3} \left[ (2(a)+a)^{3/2} - (0+a)^{3/2} \right] $$
+                $$ S = \frac{2\pi\sqrt{a}}{3} [ (3a)^{3/2} - a^{3/2} ] $$
+                $$ S = \frac{2\pi\sqrt{a}}{3} [ 3\sqrt{3}a\sqrt{a} - a\sqrt{a} ] $$
+                $$ S = \frac{2\pi\sqrt{a} \cdot a\sqrt{a}}{3} [ 3\sqrt{3} - 1 ] $$
+            </div>
+            <div class="final-box">
+                $$ S = \frac{2\pi a^2}{3}(3\sqrt{3} - 1) $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q4: Hermitian Matrix Decomposition
+            <button id="btn-sol4" class="btn-toggle" onclick="toggleSolution('sol4')">View Detailed Solution</button>
+        </div>
+        <p>Express \(A = \begin{pmatrix} 1+i & -i \\ -3+i & 5 \end{pmatrix}\) as sum of Hermitian and skew-Hermitian matrices.</p>
+
+        <div id="sol4" class="solution">
+            <div class="step-title">Step 1: Find Conjugate Transpose (\(A^\theta\))</div>
+            <p>First, take the conjugate of every element:</p>
+            <div class="math-block">
+                $$ \bar{A} = \begin{pmatrix} 1-i & i \\ -3-i & 5 \end{pmatrix} $$
+            </div>
+            <p>Next, transpose it:</p>
+            <div class="math-block">
+                $$ A^\theta = (\bar{A})^T = \begin{pmatrix} 1-i & -3-i \\ i & 5 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Step 2: Hermitian Part (\(P\))</div>
+            <p>\(P = \frac{1}{2}(A + A^\theta)\)</p>
+            <div class="math-block">
+                $$ A + A^\theta = \begin{pmatrix} (1+i)+(1-i) & -i + (-3-i) \\ (-3+i) + i & 5+5 \end{pmatrix} $$
+                $$ = \begin{pmatrix} 2 & -3-2i \\ -3+2i & 10 \end{pmatrix} $$
+                $$ P = \begin{pmatrix} 1 & \frac{-3-2i}{2} \\ \frac{-3+2i}{2} & 5 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Step 3: Skew-Hermitian Part (\(Q\))</div>
+            <p>\(Q = \frac{1}{2}(A - A^\theta)\)</p>
+            <div class="math-block">
+                $$ A - A^\theta = \begin{pmatrix} (1+i)-(1-i) & -i - (-3-i) \\ (-3+i) - i & 5-5 \end{pmatrix} $$
+                $$ = \begin{pmatrix} 2i & 3 \\ -3 & 0 \end{pmatrix} $$
+                $$ Q = \begin{pmatrix} i & \frac{3}{2} \\ -\frac{3}{2} & 0 \end{pmatrix} $$
+            </div>
+
+            <div class="final-box">
+                $$ A = P + Q $$ 
+                (Sum of the two matrices calculated above)
+            </div>
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q5: System of Equations (Set 1)
+            <button id="btn-sol5" class="btn-toggle" onclick="toggleSolution('sol5')">View Detailed Solution</button>
+        </div>
+        <p>Determine \(\lambda, \mu\) for: 
+        \(x+y+z = 1\), \(x+2y-z = \mu\), \(5x+7y+\lambda z = \mu^2\).</p>
+
+        <div id="sol5" class="solution">
+            <div class="step-title">Step 1: Augmented Matrix</div>
+            <div class="math-block">
+                $$ [A|B] = \begin{pmatrix} 1 & 1 & 1 & | & 1 \\ 1 & 2 & -1 & | & \mu \\ 5 & 7 & \lambda & | & \mu^2 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Step 2: Row Operations</div>
+            <p>1. \(R_2 \to R_2 - R_1\) and \(R_3 \to R_3 - 5R_1\)</p>
+            <div class="math-block">
+                $$ \sim \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & -2 & \mu-1 \\ 0 & 2 & \lambda-5 & \mu^2-5 \end{pmatrix} $$
+            </div>
+            <p>2. \(R_3 \to R_3 - 2R_2\)</p>
+            <div class="math-block">
+                $$ \sim \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & -2 & \mu-1 \\ 0 & 0 & (\lambda-5) - 2(-2) & (\mu^2-5) - 2(\mu-1) \end{pmatrix} $$
+                $$ \sim \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & -2 & \mu-1 \\ 0 & 0 & \lambda-1 & \mu^2-2\mu-3 \end{pmatrix} $$
+            </div>
+            <p>Note: \(\mu^2-2\mu-3 = (\mu-3)(\mu+1)\).</p>
+
+            <div class="step-title">Step 3: Analysis</div>
+            <ul>
+                <li><strong>No Solution:</strong> Rank(A) \(\neq\) Rank(Aug).
+                    <br>Occurs if \(\lambda-1 = 0\) (so \(\lambda=1\)) AND \(\mu^2-2\mu-3 \neq 0\) (so \(\mu \neq 3, -1\)).</li>
+                
+                <li><strong>Unique Solution:</strong> Rank(A) = 3.
+                    <br>Occurs if \(\lambda-1 \neq 0 \implies \lambda \neq 1\).</li>
+                
+                <li><strong>Infinite Solutions:</strong> Rank(A) = Rank(Aug) < 3.
+                    <br>Occurs if \(\lambda=1\) AND \((\mu-3)(\mu+1)=0\). i.e., \(\lambda=1\) and (\(\mu=3\) or \(\mu=-1\)).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q6: System of Equations (Set 2)
+            <button id="btn-sol6" class="btn-toggle" onclick="toggleSolution('sol6')">View Detailed Solution</button>
+        </div>
+        <p>\(x+2y+z = 1\), \(2x+y+3z = \mu\), \(x-4y+\lambda z = \mu+1\).</p>
+
+        <div id="sol6" class="solution">
+            <div class="step-title">Step 1: Augmented Matrix</div>
+            <div class="math-block">
+                $$ \begin{pmatrix} 1 & 2 & 1 & 1 \\ 2 & 1 & 3 & \mu \\ 1 & -4 & \lambda & \mu+1 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Step 2: Row Operations</div>
+            <p>1. \(R_2 \to R_2 - 2R_1\) and \(R_3 \to R_3 - R_1\)</p>
+            <div class="math-block">
+                $$ \sim \begin{pmatrix} 1 & 2 & 1 & 1 \\ 0 & -3 & 1 & \mu-2 \\ 0 & -6 & \lambda-1 & \mu \end{pmatrix} $$
+            </div>
+            <p>2. \(R_3 \to R_3 - 2R_2\)</p>
+            <div class="math-block">
+                $$ \sim \begin{pmatrix} 1 & 2 & 1 & 1 \\ 0 & -3 & 1 & \mu-2 \\ 0 & 0 & (\lambda-1)-2(1) & \mu - 2(\mu-2) \end{pmatrix} $$
+                $$ \sim \begin{pmatrix} 1 & 2 & 1 & 1 \\ 0 & -3 & 1 & \mu-2 \\ 0 & 0 & \lambda-3 & 4-\mu \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Step 3: Analysis</div>
+            <ul>
+                <li><strong>No Solution:</strong> \(\lambda = 3\) and \(4-\mu \neq 0 \implies \mu \neq 4\).</li>
+                <li><strong>Unique Solution:</strong> \(\lambda \neq 3\).</li>
+                <li><strong>Infinite Solutions:</strong> \(\lambda = 3\) and \(\mu = 4\).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q7: Diagonalizability
+            <button id="btn-sol7" class="btn-toggle" onclick="toggleSolution('sol7')">View Detailed Solution</button>
+        </div>
+        <p>Check if \(A = \begin{pmatrix} 1 & 1 & -2 \\ -1 & 2 & 1 \\ 0 & 1 & -1 \end{pmatrix}\) is diagonalizable.</p>
+
+        <div id="sol7" class="solution">
+            <div class="step-title">Step 1: Characteristic Equation</div>
+            <p>\(|A - \lambda I| = 0\)</p>
+            <div class="math-block">
+                $$ \begin{vmatrix} 1-\lambda & 1 & -2 \\ -1 & 2-\lambda & 1 \\ 0 & 1 & -1-\lambda \end{vmatrix} = 0 $$
+            </div>
+            <p>Expanding this determinant yields:</p>
+            <div class="math-block">
+                $$ (1-\lambda)[(2-\lambda)(-1-\lambda)-1] - 1[(-1)(-1-\lambda)] + (-2)[-1] = 0 $$
+                $$ \dots \text{ simplification } \dots $$
+                $$ \lambda^3 - 2\lambda^2 - \lambda + 2 = 0 $$
+            </div>
+
+            <div class="step-title">Step 2: Find Eigenvalues</div>
+            <p>Factor by grouping:</p>
+            <div class="math-block">
+                $$ \lambda^2(\lambda-2) - 1(\lambda-2) = 0 $$
+                $$ (\lambda^2 - 1)(\lambda - 2) = 0 $$
+            </div>
+            <p>Eigenvalues: \(\lambda = 1, -1, 2\).</p>
+
+            <div class="step-title">Step 3: Conclusion</div>
+            <p>The eigenvalues are \(1, -1, 2\). Since they are all <strong>real and distinct</strong>, the matrix is guaranteed to be diagonalizable.</p>
+        </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q8: Eigenvalues and Eigenvectors
+            <button id="btn-sol8" class="btn-toggle" onclick="toggleSolution('sol8')">View Detailed Solution</button>
+        </div>
+        <p>Find for \(A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 0 & 0 & 1 \end{pmatrix}\).</p>
+
+        <div id="sol8" class="solution">
+            <div class="step-title">Step 1: Eigenvalues</div>
+            <div class="math-block">
+                $$ \begin{vmatrix} 2-\lambda & 1 & 1 \\ 1 & 2-\lambda & 1 \\ 0 & 0 & 1-\lambda \end{vmatrix} = 0 $$
+            </div>
+            <p>Expand along Row 3:</p>
+            <div class="math-block">
+                $$ (1-\lambda) [ (2-\lambda)(2-\lambda) - 1 ] = 0 $$
+                $$ (1-\lambda) [ (\lambda^2 - 4\lambda + 4) - 1 ] = 0 $$
+                $$ (1-\lambda) (\lambda - 3)(\lambda - 1) = 0 $$
+            </div>
+            <p>Eigenvalues: \(\lambda = 1, 1, 3\).</p>
+
+            <div class="step-title">Step 2: Eigenvectors for \(\lambda = 3\)</div>
+            <p>\((A - 3I)X = 0\):</p>
+            <div class="math-block">
+                $$ \begin{pmatrix} -1 & 1 & 1 \\ 1 & -1 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = 0 $$
+            </div>
+            <p>From \(R_3\): \(-2z = 0 \implies z=0\).
+            <br>From \(R_1\): \(-x + y = 0 \implies x=y\).
+            <br>Eigenvector \(X_1 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\).</p>
+
+            <div class="step-title">Step 2: Eigenvectors for \(\lambda = 1\)</div>
+            <p>\((A - 1I)X = 0\):</p>
+            <div class="math-block">
+                $$ \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = 0 $$
+            </div>
+            <p>This gives one equation: \(x + y + z = 0\). We need two independent solutions.</p>
+            <ol>
+                <li>Let \(y=1, z=0 \implies x=-1 \to X_2 = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}\)</li>
+                <li>Let \(y=0, z=1 \implies x=-1 \to X_3 = \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}\)</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q9: Cayley-Hamilton Theorem
+            <button id="btn-sol9" class="btn-toggle" onclick="toggleSolution('sol9')">View Detailed Solution</button>
+        </div>
+        <p>Verify Cayley-Hamilton for \(A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 5 \\ 3 & 5 & 6 \end{pmatrix}\).</p>
+
+        <div id="sol9" class="solution">
+            <div class="step-title">Step 1: Find Characteristic Equation</div>
+            <p>\(\lambda^3 - S_1\lambda^2 + S_2\lambda - S_3 = 0\)</p>
+            <ul>
+                <li>\(S_1\) (Trace) = \(1+4+6 = 11\)</li>
+                <li>\(S_2\) (Sum of diagonal minors) = \((24-25) + (6-9) + (4-4) = -1 - 3 + 0 = -4\)</li>
+                <li>\(S_3\) (Determinant) = \(1(-1) - 2(-3) + 3(-2) = -1 + 6 - 6 = -1\)</li>
+            </ul>
+            <p>Equation: \(\lambda^3 - 11\lambda^2 - 4\lambda + 1 = 0\).</p>
+
+            <div class="step-title">Step 2: Verify Matrix Polynomial</div>
+            <p>We need to show \(A^3 - 11A^2 - 4A + I = 0\).</p>
+            
+            <p><strong>Calculate \(A^2\):</strong></p>
+            <div class="math-block">
+                $$ \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 5 \\ 3 & 5 & 6 \end{pmatrix} \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 5 \\ 3 & 5 & 6 \end{pmatrix} = \begin{pmatrix} 14 & 25 & 31 \\ 25 & 45 & 56 \\ 31 & 56 & 70 \end{pmatrix} $$
+            </div>
+            
+            <p><strong>Calculate \(A^3 = A^2 \cdot A\):</strong></p>
+            <div class="math-block">
+                $$ \dots = \begin{pmatrix} 157 & 283 & 353 \\ 283 & 510 & 636 \\ 353 & 636 & 793 \end{pmatrix} $$
+            </div>
+
+            <p><strong>Substitution:</strong></p>
+            <p>Take element (1,1) for example:</p>
+            <div class="math-block">
+                $$ 157 - 11(14) - 4(1) + 1 $$
+                $$ = 157 - 154 - 4 + 1 = 0 $$
+            </div>
+            <p>Repeating this for all elements results in the zero matrix.</p>
+        </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q10: Inverse via Cayley-Hamilton
+            <button id="btn-sol10" class="btn-toggle" onclick="toggleSolution('sol10')">View Detailed Solution</button>
+        </div>
+        <p>Find inverse of \(A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix}\).</p>
+
+        <div id="sol10" class="solution">
+            <div class="step-title">Step 1: Characteristic Equation</div>
+            <div class="math-block">
+                $$ |A-\lambda I| = (1-\lambda)[(-1-\lambda)(-\lambda) - 1] = 0 $$
+                $$ (1-\lambda)(\lambda^2 + \lambda - 1) = 0 $$
+                $$ \lambda^2 + \lambda - 1 - \lambda^3 - \lambda^2 + \lambda = 0 $$
+                $$ -\lambda^3 + 2\lambda - 1 = 0 \implies \lambda^3 - 2\lambda + 1 = 0 $$
+            </div>
+
+            <div class="step-title">Step 2: Use Theorem to find Inverse</div>
+            <p>\(A^3 - 2A + I = 0\)</p>
+            <p>Multiply by \(A^{-1}\):</p>
+            <div class="math-block">
+                $$ A^2 - 2I + A^{-1} = 0 $$
+                $$ A^{-1} = 2I - A^2 $$
+            </div>
+
+            <div class="step-title">Step 3: Calculation</div>
+            <p>\(A^2 = \begin{pmatrix} 1 & 0 & 2 \\ 0 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 0 & 2 \\ 0 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 2 & 2 \\ 0 & 0 & -1 \\ 0 & -1 & 1 \end{pmatrix}\)</p>
+            
+            <div class="math-block">
+                $$ A^{-1} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} - \begin{pmatrix} 1 & 2 & 2 \\ 0 & 0 & -1 \\ 0 & -1 & 1 \end{pmatrix} $$
+            </div>
+            <div class="final-box">
+                $$ A^{-1} = \begin{pmatrix} 1 & -2 & -2 \\ 0 & 2 & 1 \\ 0 & 1 & 1 \end{pmatrix} $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q11: Gauss-Jordan Inverse
+            <button id="btn-sol11" class="btn-toggle" onclick="toggleSolution('sol11')">View Detailed Solution</button>
+        </div>
+        <p>Find inverse of \(A = \begin{pmatrix} 1 & -1 & 5 \\ 0 & 2 & 3 \\ 0 & 0 & 3 \end{pmatrix}\).</p>
+
+        <div id="sol11" class="solution">
+            <div class="step-title">Setup \([A | I]\)</div>
+            <div class="math-block">
+                $$ \begin{pmatrix} 1 & -1 & 5 & | & 1 & 0 & 0 \\ 0 & 2 & 3 & | & 0 & 1 & 0 \\ 0 & 0 & 3 & | & 0 & 0 & 1 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Normalize Diagonal</div>
+            <p>\(R_2 \to R_2/2, R_3 \to R_3/3\)</p>
+            <div class="math-block">
+                $$ \begin{pmatrix} 1 & -1 & 5 & | & 1 & 0 & 0 \\ 0 & 1 & 3/2 & | & 0 & 1/2 & 0 \\ 0 & 0 & 1 & | & 0 & 0 & 1/3 \end{pmatrix} $$
+            </div>
+
+            <div class="step-title">Make Zeros Above Diagonal</div>
+            <p>1. \(R_2 \to R_2 - \frac{3}{2}R_3\)</p>
+            <div class="math-block">
+                $$ R_2: \left(0, 1, 0 \ | \ 0, \frac{1}{2}, -\frac{3}{2}\cdot\frac{1}{3}\right) = (0, 1, 0 \ | \ 0, \frac{1}{2}, -\frac{1}{2}) $$
+            </div>
+            
+            <p>2. \(R_1 \to R_1 - 5R_3\)</p>
+            <div class="math-block">
+                $$ R_1: \left(1, -1, 0 \ | \ 1, 0, -\frac{5}{3}\right) $$
+            </div>
+            
+            <p>3. \(R_1 \to R_1 + R_2\)</p>
+            <div class="math-block">
+                $$ R_1: \left(1, 0, 0 \ | \ 1+0, 0+\frac{1}{2}, -\frac{5}{3}-\frac{1}{2}\right) $$
+                $$ -\frac{5}{3} - \frac{1}{2} = \frac{-10-3}{6} = -\frac{13}{6} $$
+            </div>
+
+            <div class="final-box">
+                $$ A^{-1} = \begin{pmatrix} 1 & 1/2 & -13/6 \\ 0 & 1/2 & -1/2 \\ 0 & 0 & 1/3 \end{pmatrix} $$
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
